@@ -18,7 +18,7 @@ download it as a zip and unpack it, then open a terminal in its folder:
 uv run python -m battleship
 ```
 
-Or without uv:
+`uv.lock` fixes the exact version of every package. Or without uv:
 
 ```sh
 python3 -m venv .venv
@@ -107,6 +107,12 @@ The owner's browser refuses any decrypted value that does not have the expected 
 - **Honest but curious.** Everyone follows the protocol. A dishonest owner could lie
   about a result or encrypt an illegal fleet: fleet validation runs in the owner's
   browser because the server cannot see the board.
+- **Who must be trusted.** The evaluator is trusted to compute the right cell and keep the
+  score, but not with the boards: it cannot read them. Each owner is trusted to report the
+  decrypted result honestly.
+- **Collusion.** The only key that opens a board is its owner's, who already knows that
+  board. An evaluator colluding with the owner therefore learns nothing the owner could not
+  simply tell it, and one colluding with the opponent has no key.
 - **What encryption adds.** The owner already knows their board and sees where shots
   land. Encryption protects the board from the *server*, and the protocol keeps it
   from the opponent. The server and opponent together still have no decryption key.
