@@ -31,21 +31,6 @@ On Windows, use `py -m venv .venv` and `.venv\Scripts\` in place of `.venv/bin/`
 Open <http://127.0.0.1:8000>, create a game, then open the invite link in a second
 window. Creating a key and encrypting a board takes several seconds.
 
-## Test
-
-The tests also need Node.js 20+, because they run the real browser code.
-There are no npm packages to install.
-
-```sh
-uv run python -m unittest discover    # or .venv/bin/python -m unittest discover
-```
-
-They cover valid and invalid fleets, hits and misses, repeated and out-of-bounds
-guesses, turns, the winning condition, reconnection, and which messages each player
-receives. `tests/test_evaluator.py` encrypts with the browser code, evaluates in
-Python, decrypts with the browser code, and compares all 100 cells with the plaintext
-answer under both rules. Tests use 512-bit keys for speed; the game uses 3072.
-
 ## Rules
 
 - Fleet: 5, 4, 3, 2 and 2 cells, straight, in bounds, no overlap. Touching is allowed.
