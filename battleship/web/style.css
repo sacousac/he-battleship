@@ -1,0 +1,87 @@
+/* l'Antenne's look: a marker drawing on black, yellow titles, round buttons.
+   The scenery is theme/sea.svg and theme/ship.svg. */
+@font-face { font-family: Caveat; src: url(theme/caveat.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root {
+  --ink: #f3eee4; --black: #0d0a0c; --yellow: #ffd400; --red: #e3242b; --pink: #ff8fc8;
+  --quiet: #c3bdb4; --card: rgba(14, 10, 13, .92); --line: rgba(243, 238, 228, .24);
+  --water: #15295c; --hand: Caveat, "Segoe Print", "Comic Sans MS", cursive;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--black); }
+body { margin: 0; min-height: 100dvh; color: var(--ink); font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--black) url(theme/sea.svg) center / cover; }
+header, main { max-width: 66rem; margin: 0 auto; padding: .8rem max(1rem, env(safe-area-inset-right)) .8rem max(1rem, env(safe-area-inset-left)); }
+main { padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; }
+header p { margin: 0; }
+h1 { margin: 0; font: 600 2rem/1.2 var(--hand); color: var(--yellow); text-shadow: 2px 2px 0 rgba(227, 36, 43, .7); }
+h2 { margin: 0 0 .6rem; font: 600 1.4rem/1.2 var(--hand); color: var(--yellow); }
+#home { order: 1; margin-left: auto; color: var(--ink); font: 600 1.2rem/1.2 var(--hand); text-decoration-color: var(--pink); text-underline-offset: .25em; }
+#home:hover { color: var(--yellow); }
+.card { padding: .9rem 1rem 1rem; background: var(--card); border: 2px solid var(--line); border-radius: 14px; }
+.quiet { color: var(--quiet); }
+#code { padding: .05rem .5rem; font: 700 1.1rem ui-monospace, Menlo, monospace; letter-spacing: .12em; color: #111; background: var(--ink); border-radius: 8px; }
+button, input { font: inherit; color: inherit; }
+button { padding: .42rem .9rem; font-weight: 600; background: rgba(13, 10, 12, .85); border: 2px solid var(--ink); border-radius: 999px; cursor: pointer; }
+button:hover { border-color: var(--yellow); }
+button:disabled { opacity: .5; cursor: default; border-color: var(--ink); }
+button.primary { padding: .55rem 1.2rem; color: #111; background: var(--yellow); border-color: #111; }
+button.primary:hover:enabled { border-color: var(--pink); }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+input[type=radio] { accent-color: var(--yellow); }
+#notice { margin: 0 0 1rem; padding: .6rem .9rem; background: #3a0d12; border: 2px solid var(--red); border-radius: 10px; }
+
+#lobby { max-width: 52rem; margin: 0 auto; }
+#ship { display: block; width: min(24rem, 76%, 62dvh); height: auto; margin: 0 auto .4rem; }
+.lead { max-width: 38rem; margin: 0 auto 1.2rem; font-size: 1.1rem; text-align: center; text-shadow: 0 0 6px var(--black), 0 0 3px var(--black); }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+legend { padding: 0; }
+.choices label { display: block; padding: .2rem 0; }
+#joincode { display: block; width: 10rem; margin-bottom: 1rem; padding: .45rem .6rem; color: #111; background: var(--ink); border: 2px solid #111; border-radius: 8px; font-family: ui-monospace, Menlo, monospace; letter-spacing: .15em; text-transform: uppercase; }
+
+#status { min-height: 1.9rem; margin: 0 0 .8rem; font: 600 1.45rem/1.3 var(--hand); text-shadow: 0 0 6px var(--black), 0 0 3px var(--black); }
+.boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.side { min-width: 0; }
+.side > p { margin: .6rem 0 0; }
+#attack.active { border-color: var(--yellow); }
+.grid { display: grid; grid-template-columns: 1.3rem repeat(10, minmax(0, 1fr)); width: min(100%, max(18rem, 100dvh - 15rem)); margin: 0 auto; }
+.grid span { display: grid; place-items: center; min-height: 1.3rem; font-size: .8rem; color: var(--quiet); }
+.cell { aspect-ratio: 1; min-width: 0; padding: 0; margin: 0 -1px -1px 0; background: var(--water); border: 1px solid #5470bd; border-radius: 0; font-size: 1.25rem; font-weight: 700; line-height: 1; touch-action: manipulation; }
+.cell[aria-disabled=true] { cursor: default; }
+.cell:hover { border-color: #5470bd; }
+.cell:focus-visible { position: relative; z-index: 1; outline-offset: 0; }
+.cell.ship { background: var(--ink); color: #111; }
+.cell.preview { background: var(--pink); }
+.cell.bad { background: #7d1a20; }
+.cell.miss { background: #0c1838; }
+.cell.hit { background: var(--red); color: #fff; }
+.cell.sunk { background: #1b0508; color: #ff5a60; }
+.cell.pending { background: var(--yellow); }
+.cell.last { box-shadow: inset 0 0 0 3px var(--yellow); }
+#attack.active .cell[aria-disabled=false] { cursor: crosshair; }
+#attack.active .cell[aria-disabled=false]:hover { background: #3558c4; }
+
+#ships { display: grid; gap: .4rem; justify-items: start; margin-bottom: .8rem; }
+#ships button { display: flex; align-items: center; gap: .6rem; }
+#ships button[aria-pressed=true] { color: #111; background: var(--yellow); border-color: #111; }
+#ships i { display: inline-block; height: .8rem; background: var(--ink); border-radius: 3px; }
+#ships button[aria-pressed=true] i { background: #111; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.side > .quiet + .primary { margin-top: .8rem; }
+progress { display: block; width: 100%; max-width: 20rem; margin-top: .8rem; accent-color: var(--yellow); }
+#again { margin-top: 1rem; }
+#history { margin-top: 1rem; }
+#history summary { font: 600 1.2rem/1.2 var(--hand); color: var(--yellow); cursor: pointer; }
+#log { columns: 12rem; margin: .6rem 0 0; padding-left: 2.2rem; }
+
+@media (max-width: 700px) {
+  h1 { font-size: 1.55rem; }
+  .boards { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: .7rem .7rem .8rem; }
+  #attack { order: -1; }
+  #room { order: 2; flex-basis: 100%; font-size: .9rem; }
+  #room button { padding: .3rem .7rem; }
+}

@@ -1,0 +1,39 @@
+Rule: hit or miss. 3072-bit keys. Scripted moves, real browsers.
+
+ 1. Alice A7 HIT
+ 2. Bob H7 MISS
+ 3. Alice D1 MISS
+ 4. Bob A1 HIT
+ 5. Alice A2 HIT
+ 6. Bob G8 MISS
+ 7. Alice D4 MISS
+ 8. Bob A9 MISS
+ 9. Alice D5 HIT
+10. Bob I2 MISS
+11. Alice D6 HIT
+12. Bob A2 HIT
+13. Alice A6 HIT
+14. Bob C10 MISS
+15. Alice F3 HIT
+16. Bob D7 MISS
+17. Alice A8 HIT
+18. Bob F4 MISS
+19. Alice A5 HIT
+20. Bob A3 HIT
+21. Alice H3 HIT
+22. Bob F9 MISS
+23. Alice A1 HIT
+24. Bob H3 MISS
+25. Alice G3 HIT
+26. Bob I4 MISS
+27. Alice F9 HIT
+28. Bob A4 HIT
+29. Alice D7 HIT
+30. Bob C9 MISS
+31. Alice F10 HIT
+32. Bob G5 MISS
+33. Alice D9 HIT
+34. Bob J9 MISS
+35. Alice D8 HIT
+
+Alice wins: all 16 of Bob's ship cells are hit.
